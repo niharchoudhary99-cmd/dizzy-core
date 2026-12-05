@@ -57,8 +57,10 @@ Ask their first name, surname, Instagram handle, business name and booking link.
    **Advanced → Go to Dizzy** (it's their own app), then Allow. A **Dizzy** folder appears in their Drive.
 
 ## 7. GitHub, Dizzy's memory between runs (5 min)
-1. Sign up free at github.com. On a Mac: `brew install gh` (install Homebrew first if missing), then `gh auth login`
-   (GitHub.com, HTTPS, log in with a browser).
+1. Sign up free at github.com. If `gh` is missing, download the GitHub CLI release for their computer from
+   github.com/cli/cli/releases (macOS: the `gh_*_macOS_universal.zip`) into `~/.local/bin` (no password needed),
+   then `gh auth login --hostname github.com --git-protocol https --web`: show them the one-time code it prints;
+   they open github.com/login/device, enter it and click Authorize. Then `gh auth setup-git`.
 2. Done in step 8 (`finish`) → then `gh repo create dizzy-brain --private --source "$HOME/Documents/Dizzy Brain" --push`.
 
 ## 8. Build their backend (5 min, mostly waiting)
