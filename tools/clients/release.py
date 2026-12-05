@@ -51,12 +51,37 @@ def build(dest):
             "# Dizzy (client copy)\n\nWhen the person asks to set up Dizzy, or setup isn't finished "
             "(`python3 -I tools/clients/setup.py check`), follow `client/SETUP.md` step by step with them. "
             "Never print keys or anything under ~/.config/distribution-engine.\n")
+    write_readme(dest)
     sys.path.insert(0, os.path.join(ROOT, "tools", "clients"))
     import backend  # noqa: E402  (fingerprint only; no network)
     rel = {"core_commit": git("rev-parse", "--short", "HEAD").strip(), "built": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
            "backend": backend.fingerprint(), "files": len(fs)}
     json.dump(rel, open(os.path.join(dest, "RELEASE.json"), "w"), indent=2)
     return rel
+
+
+def write_readme(dest):
+    """The repo's front page: what Dizzy is, how to start, and credit to every skill's creator."""
+    sk = os.path.join(dest, ".claude", "skills")
+    rows = []
+    for d in sorted(os.listdir(sk)) if os.path.isdir(sk) else []:
+        who = ""
+        for f in ("LICENSE", "LICENSE.md", "SKILL.md"):
+            fp = os.path.join(sk, d, f)
+            if os.path.exists(fp):
+                txt = open(fp, encoding="utf-8", errors="ignore").read(4000)
+                m = re.search(r"Copyright \(c\) \d{4} ([^\n]+)", txt) or re.search(r"(?im)^author:\s*(.+)$", txt)
+                if m:
+                    who = m.group(1).strip(); break
+        rows.append(f"| {d} | {who or 'see its folder'} |")
+    open(os.path.join(dest, "README.md"), "w", encoding="utf-8").write(
+        "# Dizzy\n\nYour content team in Telegram, for Launchpad™ clients. You record, Dizzy edits, writes and schedules, "
+        "you tap Approve, it posts through your CoolMerry Social Planner.\n\n"
+        "**Start:** download this repo (Code → Download ZIP), unzip it into Documents, open the Claude desktop app → Code → "
+        "this folder, and type `set up Dizzy`. Claude walks you through it (client/SETUP.md).\n\n"
+        "Every client's Dizzy fetches the latest version of this repo on each run, so improvements arrive by themselves.\n\n"
+        "## Credits\n\nDizzy uses these skills, made and shared by their creators. Each one stays theirs, under its own "
+        "licence in its folder.\n\n| Skill | Creator |\n|---|---|\n" + "\n".join(rows) + "\n")
 
 
 def cmd_build(a):
