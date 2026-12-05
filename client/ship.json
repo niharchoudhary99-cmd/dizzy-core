@@ -1,0 +1,42 @@
+{
+  "_why": "What goes into the client core (dizzy-core) when Nihar ships an update (tools/clients/release.py). Only files git tracks are considered, so local secrets never ship. Everything here is left out.",
+  "core_repo": "https://github.com/niharchoudhary99-cmd/dizzy-core.git",
+  "never": [
+    "state/*",
+    "library/*",
+    "RUNBOOK.md",
+    "research_prompt.md",
+    "assets/brand-fonts/*",
+    "fonts/*",
+    "meta_token.py",
+    "publish_reel.py",
+    "tools/ig-creator-baselines/*",
+    "cloud/ADS.md",
+    "cloud/ads_boot.sh",
+    "cloud/mac-sync.sh",
+    "cloud/herk/*",
+    "cloud/herk_setup.sh",
+    ".claude/skills/ads-operator/*"
+  ],
+  "_hold_why": "Third-party skills whose licence doesn't clearly allow handing them to clients. They stay out until Nihar has checked each licence; move a name to 'cleared' to ship it.",
+  "hold_for_licence": [
+    ".claude/skills/reverse-any-video/*",
+    ".claude/skills/effects/*",
+    ".claude/skills/anti-ai-pass/*",
+    ".claude/skills/content-full-pass/*",
+    ".claude/skills/hook-lab/*",
+    ".claude/skills/plain-language/*",
+    ".claude/skills/story-structure/*",
+    ".claude/skills/voice-dna/*"
+  ],
+  "cleared": [
+    ".claude/skills/reverse-any-video/*",
+    ".claude/skills/effects/*",
+    ".claude/skills/anti-ai-pass/*",
+    ".claude/skills/content-full-pass/*",
+    ".claude/skills/hook-lab/*",
+    ".claude/skills/plain-language/*",
+    ".claude/skills/story-structure/*",
+    ".claude/skills/voice-dna/*"
+  ]
+}

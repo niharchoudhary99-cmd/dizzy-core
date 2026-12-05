@@ -1,0 +1,41 @@
+{
+  "_why": "Skills synced to Dizzy's cloud runs: everything in ~/.claude/skills except these (coding tools, Mac-only, browser- or login-bound, interactive review). Add a pattern here to keep a skill on the Mac only.",
+  "exclude": [
+    "gsd-*",
+    "wrapup",
+    "notebooklm",
+    "weekly-growth-scorecard",
+    "offer-owner-domain-hunter",
+    "clip-notes",
+    "hyperframes-studio",
+    "cardboard",
+    "synced",
+    "agent-reach",
+    "market-copy-miner",
+    "productized-offer-miner",
+    "make-a-video",
+    "orionedits-*",
+    "clean-audio"
+  ],
+  "repo_only": [],
+  "skip_paths": [
+    "ghost-editor/library/music",
+    "ghost-editor/library/sfx",
+    "ghost-editor/docs/media",
+    "ffmpeg-skill/docs/media",
+    "real-sfx/config.json",
+    "real-sfx/library_index.json",
+    "real-sfx/work",
+    "real-sfx/result"
+  ],
+  "_skip_paths": "Big kits the cloud downloads itself on first use (ghost-editor: scripts/library_restore.py). Never synced, so the repo stays small.",
+  "plugin_exclude": [
+    "superpowers@*",
+    "context-mode@*",
+    "claude-mem@*",
+    "frontend-design@*",
+    "pinecone@*",
+    "porter-metrics@*"
+  ],
+  "_plugin_exclude": "Plugins that stay on the Mac (coding tools, memory, MCP-bound). Every other installed plugin's skills sync automatically, including ones installed later."
+}

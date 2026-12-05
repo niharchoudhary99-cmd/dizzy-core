@@ -1,0 +1,15 @@
+work/
+inbox/
+logs/
+previews/
+__pycache__/
+*.pyc
+.DS_Store
+brain.lock
+brain.state.json
+*.part
+tools/ig-creator-baselines/output/
+state/.model_check
+state/.skills_sync
+state/.secrets_pushed
+state/.google_check

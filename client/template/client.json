@@ -1,0 +1,15 @@
+{
+  "owner": {
+    "first_name": "",
+    "surname": "",
+    "wrong_surnames": [],
+    "business": "",
+    "instagram_handle": "",
+    "call_link": "",
+    "newsletter_ending": "",
+    "callback_signoff": false,
+    "money_rule": "plain",
+    "timezone": "Asia/Kolkata"
+  },
+  "core_repo": "https://github.com/niharchoudhary99-cmd/dizzy-core.git"
+}
